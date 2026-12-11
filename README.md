@@ -95,3 +95,17 @@ docs/              Documentation (see below)
   The in-memory rate limiter resets on restart, and `data/stories.json` is
   a plain JSON file (not a database) — both are deliberate simplifications
   documented in `docs/architecture.md`.
+
+## Deploy on Vercel
+
+```bash
+vercel --prod
+# or import the GitHub repo at vercel.com/new
+```
+
+`api/index.js` adapts the same `server.js` as a serverless function and
+`vercel.json` rewrites all routes to it (`public/**` is bundled into the
+function). Story submissions persist to `/tmp/first-mission-stories.json`
+on Vercel — ephemeral across function instances/redeploys; set the
+`DATA_FILE` env var only if your host gives you a writable persistent path.
+Local development is unchanged: `node server.js`.
