@@ -1,0 +1,14 @@
+# Secrets / local config
+.env
+
+# Runtime data (created by server.js on first run)
+data/*
+!data/.gitkeep
+
+# Dependencies (none required — zero-dependency project — but keep the tree clean)
+node_modules/
+
+# Logs and temp files
+*.log
+*.tmp-*
+.DS_Store

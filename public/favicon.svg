@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="First Mission">
+  <rect width="64" height="64" rx="14" fill="#15171c"/>
+  <rect x="26" y="26" width="12" height="12" rx="2" transform="rotate(45 32 32)" fill="#fbbf24"/>
+  <path d="M14 18h10M14 46h10M40 18h10M40 46h10" stroke="#f4f5f7" stroke-width="3" stroke-linecap="round"/>
+</svg>

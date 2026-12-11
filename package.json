@@ -1,0 +1,14 @@
+{
+  "name": "first-mission",
+  "version": "1.0.0",
+  "private": true,
+  "description": "First Mission — a website about the dark side of social media, with reader stories. Zero-dependency Node.js backend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

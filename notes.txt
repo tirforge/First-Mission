@@ -1,8 +1,0 @@
-z-index:100; 
-top:0;
-
-is used to align the navabar to the top
-
-height:100vh;
-
-is used to display correctly full page

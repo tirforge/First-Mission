@@ -1,11 +1,16 @@
 # First-Mission — documentation
 
-A first website exploring the dark side of social media — a single-page HTML/CSS site built as an early web project.
+*First Mission* is a website about the dark side of social media: a complete
+single-page essay ("Social Media: The Dangers Behind The Invisible Wall")
+plus reader stories and private feedback, served by a zero-dependency
+Node.js backend.
 
 | page | contents |
 |---|---|
-| [getting-started.md](getting-started.md) | prerequisites from the repo's own manifests, install & first run, env-template variable names |
-| [architecture.md](architecture.md) | repo layout (top levels), languages, entry points |
-| [development.md](development.md) | run/build commands taken from the repo's manifests, editing notes |
+| [getting-started.md](getting-started.md) | prerequisites, how to run, configuration |
+| [architecture.md](architecture.md) | layout, request flow, persistence, security |
+| [api.md](api.md) | endpoints, request/response formats, validation, errors |
+| [development.md](development.md) | checks, smoke tests, editing notes, project history |
 
-Repository description: My first website showing the dark side of social media (content by AI)  · Languages: HTML, CSS · Default branch: `main`
+Repository: <https://github.com/tirforge/First-Mission> ·
+Default branch: `main` · Run command: `node server.js`
