@@ -56,7 +56,9 @@ const PORT = (() => {
 const HOST = process.env.HOST || '127.0.0.1';
 const DATA_FILE = process.env.DATA_FILE
   ? path.resolve(ROOT, process.env.DATA_FILE)
-  : path.join(ROOT, 'data', 'stories.json');
+  : process.env.VERCEL
+    ? '/tmp/first-mission-stories.json' // Vercel FS is read-only except /tmp
+    : path.join(ROOT, 'data', 'stories.json');
 const GA_MEASUREMENT_ID = (process.env.GA_MEASUREMENT_ID || '').trim();
 
 /* ------------------------------------------------------------------- errors */
@@ -488,12 +490,6 @@ async function handle(req, res) {
     const qPath = req.query && req.query.path;
     const captured = url.searchParams.get('path') || (Array.isArray(qPath) ? qPath.join('/') : qPath);
     const matched = req.headers && (req.headers['x-matched-path'] || req.headers['x-vercel-rewrite-source']);
-    console.log('vercel rewrite debug:', JSON.stringify({
-      url: req.url,
-      queryParam: captured || null,
-      reqQuery: req.query || null,
-      matchedPath: matched || null,
-    }));
     if (matched) pathname = '/' + String(matched).replace(/^\/+/, '');
     else if (captured) pathname = '/api/' + captured;
   }
