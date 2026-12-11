@@ -484,6 +484,13 @@ async function handle(req, res) {
   // Vercel catch-all rewrites (/api/(.*) -> /api/[...path]) deliver the
   // function path as req.url with the captured segment in ?path=...;
   // reconstruct the original API path so routing matches local behaviour.
+  if (pathname.startsWith('/api/[')) {
+    console.log('vercel catch-all debug:', JSON.stringify({
+      url: req.url,
+      query: Object.fromEntries(url.searchParams),
+      headers: Object.fromEntries(Object.entries(req.headers || {}).filter(([k]) => k.startsWith('x-'))),
+    }));
+  }
   if (pathname.startsWith('/api/[') || pathname === '/api/index.js' || pathname === '/api/index') {
     const captured = url.searchParams.get('path');
     const matched = req.headers && (req.headers['x-matched-path'] || req.headers['x-vercel-rewrite-source']);
