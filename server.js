@@ -586,4 +586,15 @@ if (require.main === module) {
   });
 }
 
-module.exports = { createServer, validateSubmission, escapeHtml, renderStoriesList, formatDate };
+// Default export is an http.Server instance: Vercel's Node runtime
+// requires "function or server" as the default export (an object of
+// helpers fails with FUNCTION_INVOCATION_FAILED). The named helpers hang
+// off the server as properties so existing require(...).createServer /
+// .validateSubmission style imports keep working.
+const serverInstance = createServer();
+serverInstance.createServer = createServer;
+serverInstance.validateSubmission = validateSubmission;
+serverInstance.escapeHtml = escapeHtml;
+serverInstance.renderStoriesList = renderStoriesList;
+serverInstance.formatDate = formatDate;
+module.exports = serverInstance;
