@@ -4,7 +4,7 @@
 
 ```bash
 node server.js        # run the site (http://127.0.0.1:8000)
-npm run check         # syntax-check server.js and public/app.js
+npm run check         # syntax-check server.js and public/main.js
 ```
 
 There is no build step and no test framework; verification is done by
@@ -37,7 +37,7 @@ it is recreated empty.
   Nav links, `aria-labelledby` targets, and form error elements
   (`<field>-error`) depend on these names.
 - **Keep the no-JavaScript path working.** The form must remain a plain
-  `POST` to `/api/stories`; `public/app.js` only enhances it. Server-side
+  `POST` to `/api/stories`; `public/main.js` only enhances it. Server-side
   validation is authoritative — client checks are a convenience mirror.
 - **Never render user text with `innerHTML`.** Server rendering escapes
   via `escapeHtml` in `server.js`; client rendering uses `textContent`.

@@ -8,7 +8,7 @@ public/
   index.html         The site: hero + six essay sections + conclusion +
                      story/feedback form + published story list.
   style.css          Design system (CSS variables, fluid type, responsive).
-  app.js             Progressive enhancement (fetch submit, inline errors,
+  main.js             Progressive enhancement (fetch submit, inline errors,
                      story list refresh, ?submitted= banner).
   favicon.svg, 404.html
 data/stories.json    Submissions. Runtime data, git-ignored, auto-created.
@@ -37,7 +37,7 @@ package.json         Metadata + `start` / `check` scripts. No dependencies.
 
 ## Submissions and persistence
 
-`POST /api/stories` accepts JSON (used by `app.js`) or
+`POST /api/stories` accepts JSON (used by `main.js`) or
 `application/x-www-form-urlencoded` (the no-JavaScript form). After
 validation, the record is appended through a serialized write queue and
 written atomically (temp file + rename) to `DATA_FILE`:

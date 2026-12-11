@@ -73,7 +73,7 @@ server.js          Zero-dependency Node.js backend (node:http)
 public/
   index.html       The complete site (essay + conclusion + story form/list)
   style.css        Design system (CSS variables, responsive, accessible)
-  app.js           Progressive enhancement for the form and story list
+  main.js           Progressive enhancement for the form and story list
   favicon.svg
   404.html
 data/stories.json  Submissions (runtime data, git-ignored, auto-created)
