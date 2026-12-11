@@ -484,18 +484,18 @@ async function handle(req, res) {
   // Vercel catch-all rewrites (/api/(.*) -> /api/[...path]) deliver the
   // function path as req.url with the captured segment in ?path=...;
   // reconstruct the original API path so routing matches local behaviour.
-  if (pathname.startsWith('/api/[')) {
-    console.log('vercel catch-all debug:', JSON.stringify({
-      url: req.url,
-      query: Object.fromEntries(url.searchParams),
-      headers: Object.fromEntries(Object.entries(req.headers || {}).filter(([k]) => k.startsWith('x-'))),
-    }));
-  }
   if (pathname.startsWith('/api/[') || pathname === '/api/index.js' || pathname === '/api/index') {
-    const captured = url.searchParams.get('path');
+    const qPath = req.query && req.query.path;
+    const captured = url.searchParams.get('path') || (Array.isArray(qPath) ? qPath.join('/') : qPath);
     const matched = req.headers && (req.headers['x-matched-path'] || req.headers['x-vercel-rewrite-source']);
-    if (captured) pathname = '/api/' + captured;
-    else if (matched) pathname = '/' + String(matched).replace(/^\/+/, '');
+    console.log('vercel rewrite debug:', JSON.stringify({
+      url: req.url,
+      queryParam: captured || null,
+      reqQuery: req.query || null,
+      matchedPath: matched || null,
+    }));
+    if (matched) pathname = '/' + String(matched).replace(/^\/+/, '');
+    else if (captured) pathname = '/api/' + captured;
   }
   const method = req.method || 'GET';
   const headOnly = method === 'HEAD';

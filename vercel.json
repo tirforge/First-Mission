@@ -1,14 +1,13 @@
 {
-  "outputDirectory": "public",
   "functions": {
-    "api/[...path].js": {
+    "api/index.js": {
       "includeFiles": "public/**"
     }
   },
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": "/api/[...path]"
+      "source": "/(.*)",
+      "destination": "/api/index.js"
     }
   ]
 }
